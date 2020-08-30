@@ -23,14 +23,16 @@ myRouter>
 ```
 myRouter> help
 List all support CLI command:
-* debug: 
-	debug packet : Enable all debug message from all ports.
-	debug no : Disable all debug message from all ports.
-* show: 
-	show stats : Show all statistics collected by virtual router.
-	show ports : Show all ports/interfaces information.
-* help: 
-	help : Print this help message.
+* debug:
+     debug packet    : Enable all debug message from all ports.
+     debug no        : Disable all debug message from all ports.
+* show:
+      show stats     : Show all statistics collected by virtual router.
+      show ports     : Show all ports/interfaces information.
+* help:
+      help: Print this help message.
+* exit:
+      exit: Exit virtual router.
 myRouter>
 ```
 
@@ -38,19 +40,24 @@ myRouter>
 ```
 myRouter> debug packet
 Enable all ports' debug mode
-myRouter> =========================================================
-(0) DMAC: b2.e7.7d.35.f9.fd , SMAC: 1e.14.ff.68.b7.40
-(0) ethertype: ETH_IP
----------------------------------------------------------
-(0) saddr: 10.0.0.1, daddr: 10.0.1.1. IPPROTO: ICMP
-(0) Router send ARP request
-(0) Send packet to port:1 (42 bytes)
-=========================================================
-(1) DMAC: 3e.45.e0.b5.dc.3a , SMAC: 1a.61.74.c9.98.1a
-(1) ethertype: ETH_ARP
----------------------------------------------------------
-(1) arp reply, 10.0.1.1 is-at 1a.61.74.c9.98.1a
-(1) Resolved an ARP entry, idx = 0
-...
+myRouter> -----------------------------------------------
+(0)[0014] dmac: 42.30.9e.19.e2.84, smac: 4e.72.f9.93.4d.d6, ethertype: IP
+(0)[0014] saddr: 10.0.0.1, daddr: 10.0.1.1. proto: ICMP
+-----------------------------------------------
+(1)[0007] dmac: 86.dc.73.a0.bf.52, smac: 36.78.79.d0.95.96, ethertype: IP
+(1)[0007] saddr: 10.0.1.1, daddr: 10.0.0.1. proto: ICMP
+-----------------------------------------------
+(1)[0008] dmac: 86.dc.73.a0.bf.52, smac: 36.78.79.d0.95.96, ethertype: ARP
+(1)[0008] arp request, who has 10.0.1.2 tell 10.0.1.1 (36.78.79.d0.95.96)
+(1)[0008] Send ARP reply back to 10.0.1.1
+(1)[0008] Send packet to port:1 (42 bytes)
+-----------------------------------------------
+(0)[0015] dmac: 42.30.9e.19.e2.84, smac: 4e.72.f9.93.4d.d6, ethertype: IP
+(0)[0015] saddr: 10.0.0.1, daddr: 10.0.1.1. proto: ICMP
+-----------------------------------------------
+(1)[0009] dmac: 86.dc.73.a0.bf.52, smac: 36.78.79.d0.95.96, ethertype: IP
+(1)[0009] saddr: 10.0.1.1, daddr: 10.0.0.1. proto: ICMP
+^C
+myRouter>
 ```
 
